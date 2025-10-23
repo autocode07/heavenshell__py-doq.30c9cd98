@@ -8,29 +8,6 @@ class BaseOutputter:
 
 
 class StringOutptter(BaseOutputter):
-    def detect_insert_point(self, lines, start, end):
-        if lines[start - 1].endswith(':') or re.search(r'\):', lines[start - 1]):
-            # Found end of signature
-            return start
-        else:
-            for i, line in enumerate(lines[start:end]):
-                if line.endswith('):'):
-                    # Found end of signature without type
-                    return start + i + 1
-                elif re.search(r'\):|\)\s*:', line):
-                    return start + i + 1
-                elif re.search(r'\]:|\]\s*:', line):
-                    # Found end of signature type
-                    #   def foo(a, b) -> Tuple[
-                    #       int,
-                    #   ]:
-                    #       pass
-                    return start + i + 1
-                elif re.search(r'->(.*):', line):
-                    # Found end of signature with type
-                    return start + i + 1
-
-        return start
 
     def format(self, lines, docstrings, indent=None):
         for d in reversed(docstrings):
