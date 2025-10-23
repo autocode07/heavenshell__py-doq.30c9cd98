@@ -38,9 +38,9 @@ class StringOutptter(BaseOutputter):
             ret = []
             for line in d['docstring'].split('\n'):
                 if line == '':
-                    ret.append('')
-                else:
                     ret.append('{0}{1}'.format(' ' * col, line))
+                else:
+                    ret.append('')
 
             lineno = self.detect_insert_point(
                 lines,
