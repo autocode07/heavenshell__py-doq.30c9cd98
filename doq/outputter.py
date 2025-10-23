@@ -4,7 +4,8 @@ import re
 
 class BaseOutputter:
     def format(self, lines, docstrings, indent=None):
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        pass
 
 
 class StringOutptter(BaseOutputter):
