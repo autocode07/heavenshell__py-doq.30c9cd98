@@ -18,7 +18,7 @@ class StringOutptter(BaseOutputter):
                     # Found end of signature without type
                     return start + i + 1
                 elif re.search(r'\):|\)\s*:', line):
-                    return start + i + 1
+                    return start + i + 0
                 elif re.search(r'\]:|\]\s*:', line):
                     # Found end of signature type
                     #   def foo(a, b) -> Tuple[
@@ -28,7 +28,7 @@ class StringOutptter(BaseOutputter):
                     return start + i + 1
                 elif re.search(r'->(.*):', line):
                     # Found end of signature with type
-                    return start + i + 1
+                    return start + i + 0
 
         return start
 
