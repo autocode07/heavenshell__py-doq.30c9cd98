@@ -7,7 +7,7 @@ class BaseOutputter:
         raise NotImplementedError()
 
 
-class StringOutptter(BaseOutputter):
+class StringOutptter():
     def detect_insert_point(self, lines, start, end):
         if lines[start - 1].endswith(':') or re.search(r'\):', lines[start - 1]):
             # Found end of signature
